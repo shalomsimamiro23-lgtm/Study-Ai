@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyAI – Custom Board Tutor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>Study<span>AI</span></h2>
+            </div>
+
+            <div class="selector-container">
+                <label for="boardSelect">Select Curriculum:</label>
+                <select id="boardSelect" onchange="updateBoardContext()">
+                    <option value="ZIMSEC">ZIMSEC (Zimbabwe)</option>
+                    <option value="Cambridge">Cambridge (CIE / IGCSE / A-Level)</option>
+                    <option value="IEB">IEB (South Africa)</option>
+                    <option value="WAEC">WAEC (West Africa)</option>
+                    <option value="IB">International Baccalaureate (IB)</option>
+                </select>
+            </div>
+
+            <nav class="menu">
+                <a href="#" class="active"><i>💬</i> AI Chat Tutor</a>
+                <a href="#"><i>📝</i> Summary Generator</a>
+                <a href="#"><i>🗂️</i> Flashcards</a>
+                <a href="#"><i>📊</i> Progress Tracker</a>
+            </nav>
+            <div class="user-profile">
+                <div class="avatar">👤</div>
+                <div class="user-info">
+                    <h4>Student Mode</h4>
+                    <p id="currentBoardDisplay">ZIMSEC Syllabus</p>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <h1 id="headerTitle">AI Chat Tutor (ZIMSEC)</h1>
+                <p>Ask me syllabus-specific questions, request past-paper style answers, or clear up tough topics.</p>
+            </header>
+
+            <section class="chat-container">
+                <div class="chat-box" id="chatBox">
+                    <div class="message ai-message">
+                        <div class="msg-bubble" id="welcomeMessage">
+                            Hello! I am your AI study assistant tuned to the ZIMSEC curriculum. What topic or past paper question are we tackling today?
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-area">
+                    <input type="text" id="userInput" placeholder="Ask your study question here..." onkeypress="handleKeyPress(event)">
+                    <button id="sendBtn" onclick="sendMessage()">Ask AI</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
